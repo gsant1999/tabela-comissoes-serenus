@@ -111,6 +111,24 @@ td.vazio { color: var(--mut); }
 .obs { display: block; color: var(--mut); font-size: 13px; }
 .acordo { display: inline-block; margin-top: 4px; font-size: 11.5px; font-weight: 600; padding: 2px 8px; border-radius: 999px; background: var(--warm-bg); color: var(--warm-ink); }
 td.extra { color: var(--warm-ink); font-weight: 600; }
+.destaque { margin-top: 14px; border-radius: 14px; padding: 18px 18px 16px; border: 1px solid var(--warm-ink); background: linear-gradient(135deg, var(--warm-bg), var(--surface) 70%); }
+.destaque[hidden] { display: none; }
+.dest-selo { display: inline-block; font-size: 11.5px; font-weight: 700; letter-spacing: .06em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px; background: var(--warm-ink); color: var(--surface); }
+.destaque h3 { font-family: var(--font-display); font-weight: 700; font-size: 22px; line-height: 1.2; margin: 10px 0 4px; letter-spacing: -.01em; }
+.dest-res { margin: 0; color: var(--mut); max-width: 70ch; }
+.dest-ex { margin-top: 14px; }
+.dest-ex-t { font-size: 13px; color: var(--mut); margin-bottom: 8px; }
+.dest-cmp { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.dest-cmp > div { background: var(--surface); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; display: flex; flex-direction: column; gap: 2px; }
+.dest-cmp small { font-size: 12px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--mut); }
+.dest-cmp b { font-family: var(--font-display); font-size: 24px; font-variant-numeric: tabular-nums; }
+.dest-cmp span { font-size: 13px; color: var(--mut); }
+.dest-cmp .dest-ant { border-color: var(--warm-ink); }
+.dest-cmp .dest-ant b { color: var(--warm-ink); }
+.dest-listas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin-top: 16px; }
+.dest-listas h4 { font-family: var(--font-display); font-size: 14px; margin: 0 0 6px; }
+.dest-listas ul { margin: 0; padding-left: 18px; color: var(--mut); font-size: 14px; display: grid; gap: 5px; }
+@media (max-width: 720px) { .dest-cmp, .dest-listas { grid-template-columns: minmax(0, 1fr); } }
 .nota { padding: 12px 16px; font-size: 13.5px; color: var(--mut); border-top: 1px solid var(--line); background: var(--surface-2); }
 .nada { padding: 28px 16px; text-align: center; color: var(--mut); }
 .acoes { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
@@ -157,6 +175,7 @@ footer { margin-top: 34px; color: var(--mut); font-size: 13px; display: grid; ga
       <div class="segs" id="segs" role="tablist" aria-label="Tipo de plano"></div>
       <div class="busca"><input id="busca" type="search" placeholder="Buscar operadora" aria-label="Buscar operadora"></div>
     </div>
+    <section class="destaque" id="destaque" hidden></section>
     <section class="cartao">
       <div class="cab-cartao"><h2 id="titulo-tabela"></h2><span id="contagem"></span></div>
       <div class="rolagem"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div>
@@ -171,7 +190,7 @@ footer { margin-top: 34px; color: var(--mut); font-size: 13px; display: grid; ga
   </footer>
 </div>
 
-<script id="dados" type="application/json">{"perfil": "consultor", "selo": "Consultor", "subtitulo": "Seu modelo de pagamento: sem lead e sem fixo.", "vigencia": "Dezembro/2026", "aviso": "Tabela pode ser alterada a qualquer momento, sem aviso prévio.", "regimes": [{"id": "sem-lead", "nome": "Sem lead e sem fixo", "curto": "Sem lead, sem fixo", "fixo": 0, "como_funciona": [["Sem leads", "Venda fechada com cliente que você trouxe, não com lead da Serenus. Por isso o percentual total é maior."], ["Total ou parcelas", "Em PF e PME você escolhe: receber parcelado, ou o total antecipado, de uma vez, nas operadoras que têm essa opção. Na Adesão, você recolhe a taxa direto do cliente."], ["Sem fixo", "100% comissionado, sem nível: o percentual é fixo por operadora."]], "tabelas": [{"id": "unica", "segmentos": {"pme": [{"e": "Amil", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Bradesco", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Hapvida NotreDame", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "MedSênior", "tot": 130, "v": [100, 20, 10], "ant": 110}, {"e": "Porto Seguro", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Santa Tereza", "tot": 100, "v": [100]}, {"e": "Saúde Beneficência", "tot": 100, "v": [100]}, {"e": "SulAmérica", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Única Saúde", "tot": 120, "v": [100, 20]}, {"e": "Vera Cruz", "tot": 110, "v": [100, 10]}], "pf": [{"e": "Hapvida NotreDame", "tot": 140, "v": [100, 20, 20]}, {"e": "MedSênior", "tot": 130, "v": [100, 20, 10], "ant": 110}, {"e": "Santa Tereza", "tot": 100, "v": [100]}, {"e": "Saúde Beneficência", "tot": 100, "v": [100]}], "adesao": [{"e": "Affix", "ato": "100%"}, {"e": "Affix", "obs": "Ativia / Unimed Jundiaí", "ato": "100%"}, {"e": "Affix", "obs": "Hapvida", "ato": "100%"}, {"e": "Allcare", "ato": "100%"}, {"e": "Qualicorp SP", "obs": "Premium", "ato": "100%"}, {"e": "Qualicorp SP", "obs": "Prime", "ato": "100%"}, {"e": "Qualicorp SP", "obs": "Plus", "ato": "100%"}, {"e": "Supermed", "obs": "SP/RJ", "ato": "100%"}, {"e": "Única Saúde", "ato": "100%"}]}}], "notas": {"pme": "Total antecipado: pagamento único, no lugar das parcelas, só nas operadoras que mostram esse valor. Exige R$ 5.000 vendidos no mês e o comprovante original de pagamento do cliente, e só é pago depois que a Serenus recebe da operadora. Consultor novo começa no parcelado por 90 dias. Venda cancelada é descontada das próximas comissões ou devolvida em até 30 dias, e quem tem estorno fica 6 meses só no parcelado. Venda de valor muito alto depende de aprovação, e a Serenus pode suspender o total antecipado. Paga em até 1 dia útil depois que a operadora confirma o pagamento. Com antecipação, a operadora paga em até 48 horas úteis, e a Serenus em até 1 dia útil depois.", "pf": "Total antecipado: pagamento único, no lugar das parcelas, só nas operadoras que mostram esse valor. Exige R$ 5.000 vendidos no mês e o comprovante original de pagamento do cliente, e só é pago depois que a Serenus recebe da operadora. Consultor novo começa no parcelado por 90 dias. Venda cancelada é descontada das próximas comissões ou devolvida em até 30 dias, e quem tem estorno fica 6 meses só no parcelado. Venda de valor muito alto depende de aprovação, e a Serenus pode suspender o total antecipado. Paga em até 1 dia útil depois que a operadora confirma o pagamento. Com antecipação, a operadora paga em até 48 horas úteis, e a Serenus em até 1 dia útil depois.", "adesao": "Você recolhe a taxa de adesão direto do cliente, no ato da venda. A Serenus não repassa nada na Adesão e não há total antecipado."}}], "gerado_em": "2026-12-01T16:53-03:00", "pwa": true, "fonte": "https://job.serenuscorretora.com.br/api/publico/tabela-comissoes"}</script>
+<script id="dados" type="application/json">{"perfil": "consultor", "selo": "Consultor", "subtitulo": "Seu modelo de pagamento: sem lead e sem fixo.", "vigencia": "Dezembro/2026", "aviso": "Tabela pode ser alterada a qualquer momento, sem aviso prévio.", "regimes": [{"id": "sem-lead", "nome": "Sem lead e sem fixo", "curto": "Sem lead, sem fixo", "fixo": 0, "como_funciona": [["Sem leads", "Venda fechada com cliente que você trouxe, não com lead da Serenus. Por isso o percentual total é maior."], ["Total ou parcelas", "Em PF e PME você escolhe: receber parcelado, ou o total antecipado, de uma vez, nas operadoras que têm essa opção. Na Adesão, você recolhe a taxa direto do cliente."], ["Sem fixo", "100% comissionado, sem nível: o percentual é fixo por operadora."]], "tabelas": [{"id": "unica", "segmentos": {"pme": [{"e": "Amil", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Bradesco", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Hapvida NotreDame", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "MedSênior", "tot": 130, "v": [100, 20, 10], "ant": 110}, {"e": "Porto Seguro", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Santa Tereza", "tot": 100, "v": [100]}, {"e": "Saúde Beneficência", "tot": 100, "v": [100]}, {"e": "SulAmérica", "tot": 220, "v": [100, 60, 60], "ant": 200}, {"e": "Única Saúde", "tot": 120, "v": [100, 20]}, {"e": "Vera Cruz", "tot": 110, "v": [100, 10]}], "pf": [{"e": "Hapvida NotreDame", "tot": 140, "v": [100, 20, 20]}, {"e": "MedSênior", "tot": 130, "v": [100, 20, 10], "ant": 110}, {"e": "Santa Tereza", "tot": 100, "v": [100]}, {"e": "Saúde Beneficência", "tot": 100, "v": [100]}], "adesao": [{"e": "Affix", "ato": "100%"}, {"e": "Affix", "obs": "Ativia / Unimed Jundiaí", "ato": "100%"}, {"e": "Affix", "obs": "Hapvida", "ato": "100%"}, {"e": "Allcare", "ato": "100%"}, {"e": "Qualicorp SP", "obs": "Premium", "ato": "100%"}, {"e": "Qualicorp SP", "obs": "Prime", "ato": "100%"}, {"e": "Qualicorp SP", "obs": "Plus", "ato": "100%"}, {"e": "Supermed", "obs": "SP/RJ", "ato": "100%"}, {"e": "Única Saúde", "ato": "100%"}]}}], "notas": {"pme": "Comissão paga em parcelas, ou no total antecipado onde a tabela mostra esse valor. Paga em até 1 dia útil depois que a operadora confirma o pagamento. Com antecipação, a operadora paga em até 48 horas úteis, e a Serenus em até 1 dia útil depois.", "pf": "Comissão paga em parcelas, ou no total antecipado onde a tabela mostra esse valor. Paga em até 1 dia útil depois que a operadora confirma o pagamento. Com antecipação, a operadora paga em até 48 horas úteis, e a Serenus em até 1 dia útil depois.", "adesao": "Você recolhe a taxa de adesão direto do cliente, no ato da venda. A Serenus não repassa nada na Adesão e não há total antecipado."}, "destaque": {"selo": "Opção do consultor", "titulo": "Quer receber tudo de uma vez?", "resumo": "Nas operadoras que mostram a coluna Total antecipado, você pode escolher receber a comissão em um pagamento único, em vez de parcelar. É por isso que o percentual é menor que no parcelado.", "condicoes_titulo": "Para antecipar", "condicoes": ["Vender R$ 5.000 no mês.", "Enviar o comprovante de pagamento do cliente: original da instituição financeira, em PDF ou imagem, aceito pela operadora.", "O pagamento sai depois que a Serenus recebe da operadora.", "Consultor novo começa no parcelado pelos primeiros 90 dias."], "cuidados_titulo": "Bom saber", "cuidados": ["Venda cancelada é descontada das próximas comissões ou devolvida em até 30 dias.", "Quem teve estorno fica 6 meses só no parcelado.", "Venda de valor muito alto depende de aprovação, e a Serenus pode suspender o total antecipado."]}}], "gerado_em": "2026-12-01T17:14-03:00", "pwa": true, "fonte": "https://job.serenuscorretora.com.br/api/publico/tabela-comissoes"}</script>
 <script>
 (function () {
   const D = JSON.parse(document.getElementById('dados').textContent);
@@ -261,6 +280,22 @@ footer { margin-top: 34px; color: var(--mut); font-size: 13px; display: grid; ga
 
   function ehAdesaoConsultor() { return aba.tipo === 'regime' && seg === 'adesao'; }
 
+  function desenharDestaque(todas) {
+    const el = $('destaque');
+    const dest = aba.tipo === 'regime' ? aba.r.destaque : null;
+    const ex = (todas || []).find(r => r.ant && r.v && r.v.length);
+    if (!dest || !ex || ehAdesaoConsultor()) { el.hidden = true; el.innerHTML = ''; return; }
+    const base = 1000;
+    const parc = (ex.v || []).filter(x => x !== null && x !== undefined).map(x => brl(base * x / 100));
+    const lista = xs => '<ul>' + xs.map(x => '<li>' + esc(x) + '</li>').join('') + '</ul>';
+    el.hidden = false;
+    el.innerHTML = '<span class="dest-selo">' + esc(dest.selo) + '</span><h3>' + esc(dest.titulo) + '</h3><p class="dest-res">' + esc(dest.resumo) + '</p>' +
+      '<div class="dest-ex"><div class="dest-ex-t">Exemplo: venda de ' + brl(base) + ' de mensalidade na ' + esc(ex.e) + '</div><div class="dest-cmp">' +
+      '<div><small>Parcelado</small><b>' + brl(base * ex.tot / 100) + '</b><span>' + parc.join(' + ') + '</span></div>' +
+      '<div class="dest-ant"><small>Total antecipado</small><b>' + brl(base * ex.ant / 100) + '</b><span>de uma vez</span></div></div></div>' +
+      '<div class="dest-listas"><div><h4>' + esc(dest.condicoes_titulo) + '</h4>' + lista(dest.condicoes) + '</div><div><h4>' + esc(dest.cuidados_titulo) + '</h4>' + lista(dest.cuidados) + '</div></div>';
+  }
+
   function desenharTabela() {
     const termo = ($('busca').value || '').toLowerCase().trim();
     const todas = linhas();
@@ -295,6 +330,7 @@ footer { margin-top: 34px; color: var(--mut); font-size: 13px; display: grid; ga
           (mostraVidas ? '<td class="txt">' + esc(r.p || '') + '</td>' : '') + '<td class="tot">' + pct(r.tot) + '</td>' + (temAnt ? '<td class="tot">' + (r.ant ? pct(r.ant) : '–') + '</td>' : '') + cel + '</tr>';
       }).join('');
     }
+    desenharDestaque(todas);
     $('thead').innerHTML = cab;
     $('tbody').innerHTML = corpo || '<tr><td class="nada" colspan="12">Nenhuma operadora com esse nome neste tipo de plano.</td></tr>';
 
